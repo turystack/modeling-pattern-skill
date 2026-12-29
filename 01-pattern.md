@@ -67,7 +67,7 @@ The costliest mistakes, in order:
   (`account-settings/{account_id}`).
 - `TAB-2`: a table of no domain keeps its name (`oauth_store_record`, `test_run`). A
   natural key is a scoped unique, never the PK.
-- `TAB-4`: declare the values in `packages/database/src/database.enums.ts`
+- `TAB-4`: declare the values in `packages/database/src/schema/<domain>.enums.ts`
   (`OTP_PURPOSES`), the column as `schema.text({ enum: OTP_PURPOSES })` and the domain's
   schema as `z.enum(OTP_PURPOSES)`. The repository's row is already typed.
 - `TAB-7`: a column null for two reasons needs a state column instead.
@@ -388,7 +388,7 @@ shapes must work there.
 ❌ iam_user.iam_user_uuid             ✅ iam_user.user_id                    TAB-2
 ❌ membership.iam_user_id             ✅ membership.user_id → iam_user       TAB-2
 ❌ CREATE TYPE … AS ENUM              ✅ status TEXT + z.enum([...])        TAB-4
-❌ z.enum(['a', 'b']) in the domain   ✅ STATUSES in database.enums.ts       TAB-4
+❌ z.enum(['a', 'b']) in the domain   ✅ STATUSES in schema/<domain>.enums.ts TAB-4
 ❌ is_test declared on a table        ✅ the schema builder adds it          TAB-17
 ❌ is_test only on organization       ✅ is_test on every row a test wrote   TAB-17
 ❌ membershipId in the schema         ✅ membership_id everywhere            TAB-5
