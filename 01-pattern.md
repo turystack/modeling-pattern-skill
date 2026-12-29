@@ -99,8 +99,9 @@ The costliest mistakes, in order:
 - `TAB-17`: a test's row comes through the test audience, or through a product route the
   E2E called inside a run. `is_test` is stamped at insert from the test context, never
   written by a caller, never changed.
-- `TAB-17`: only billing, reports, third-party integrations and the test cleanup read it;
-  the product behaves the same. A provider object made for the row carries the run's
+- `TAB-17`: outside a test, a test row does not exist: the repository answers none and
+  writes none (`turystack-backend-pattern` › `05-repositories.md`). Only SQL written by
+  hand and the test cleanup read the column. A provider object made for the row carries the run's
   mark.
 - `TAB-18`: the schema builder adds one `jsonb` with the **reference** as typed (`$ref`)
   and a translation per served locale, `<field>_source_locale`, a generated

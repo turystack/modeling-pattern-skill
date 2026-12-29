@@ -636,7 +636,7 @@ One contact is always required.
 - `IAM-22`: replayed after the window, it revokes the session (`refresh_reuse`). An older token is refused without revoking.
 - `IAM-22`: sign-out revokes, with the current token or the one just replaced. A password change revokes every other session; a reset, every one.
 - `IAM-22`: a new `device`, not the person's first, publishes `new_sign_in`.
-- `IAM-23`: billing, reports and third-party integrations read `is_test`. The Test Sweeper finds a run's leftovers by it (`turystack-backend-pattern` › `TST-11`).
+- `IAM-23`: outside a run the product does not see the tenant (`TAB-17`). The Test Sweeper finds a run's leftovers by it (`turystack-backend-pattern` › `TST-11`).
 - `IAM-24`, per 15 min: 5 for `sign_in`, `email_verification` and `email_change` (per new address); 3 for `phone_verification`, once an SMS channel exists. Per 60 min: 3 for `password_reset`.
 - `IAM-24`: `otp.constants.ts` holds the numbers. No request counter or second store does.
 - `IAM-25`: each wrong password increments `failed_sign_in_attempts`; the 5th in a row sets `sign_in_unlocks_at`. An accepted password resets the counter to `0` and clears the lock.
