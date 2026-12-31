@@ -272,7 +272,7 @@ Lifecycle: No `deleted_*` — revoking deletes the row.
 | REL-4 | An optional relationship is a nullable FK whose null has a stated meaning (`TAB-7`), never a second table for absence. | constitutional | `manual` |
 | REL-5 | One parent owns a row's lifetime, and the model names it. Deleting the owner reaches the row; deleting a non-owner never silently takes it. | constitutional | `manual` |
 | REL-6 | No polymorphic FK. Two kinds of parent are two nullable FKs plus a check that exactly one is set. | constitutional | `manual` |
-| REL-7 | An FK crosses domain packages only in the direction they already depend (`ARC-LAY-1`, `ARC-LAY-4`). Otherwise hold the id unconstrained and read through the other's API. | constitutional | `manual` |
+| REL-7 | An FK crosses domain packages only in the direction they already depend (`ARC-LAY-1`, `ARC-LAY-4`). Otherwise hold the id unconstrained. A read joins the other domain's table for what it shows, filters or orders by (`turystack-backend-pattern` › `05-repositories.md`); a write to it is the other domain's operation. | constitutional | `manual` |
 
 **How it applies**
 

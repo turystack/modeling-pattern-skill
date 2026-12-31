@@ -261,7 +261,7 @@ A row is recorded once its batch is applied, so a stored record is final. A scre
 
 - **Declares** `DataTransferResourcePort`; each resource's domain implements it.
 - **Offers** erasing a person's values from records (`DTR-8`, `IAM-21`).
-- **Reads** IAM only for Identities (`IAM-18`).
+- **Reads** IAM only for Identities, by a join (`IAM-18`).
 - **Keeps files** in `DATA_TRANSFER_SOURCE_<RESOURCE>` and `DATA_TRANSFER_RESULT_<RESOURCE>`, one
   pair per resource, each with its permission and its `max_file_size` as ceiling
   (`turystack-backend-pattern` › `STG-2`).

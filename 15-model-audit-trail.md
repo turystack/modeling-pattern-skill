@@ -137,7 +137,7 @@ written, and its reads leave.
 
 - Consumes the facts IAM, billing and data transfer publish; no domain inserts or reads `audit_event`.
 - Exposes the catalogue in OpenAPI as a union over `action`, with a catch-all member.
-- Reads IAM only through its operations: Identities hydrate actor and subject ids (`IAM-18`, `ARC-CTR-3`).
+- Reads IAM only for Identities: a join brings the actor and the subject of each row (`IAM-18`, `ARC-CTR-3`).
 - Notification and storage declare no actions; a domain wanting a download recorded declares it.
 - Seeded catalogue actions, which the product extends (`deal_stage_changed`):
 

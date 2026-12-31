@@ -982,7 +982,7 @@ Before the first sale, the project decides and writes down:
 | BIL-18 | A `checkout_session` is written only for a signed-in person. Only that person reads and changes it (`SCP-7`, `ARC-SEC-3`). | constitutional | `manual` |
 | BIL-19 | The public catalogue shows only `active` products and prices of an `active` seller, and quotes without writing. | constitutional | `manual` |
 | BIL-20 | The portal needs `console:billing.*`. A checkout needs `console:billing.purchase`, or IAM provisions an organization (`IAM-19`). Sellers use `console:sales.*`; the platform uses `backoffice:billing.*`. | constitutional | `manual` |
-| BIL-21 | Billing never reads IAM tables, and IAM never reads billing's (`REL-7`). Billing calls IAM's operations (`IAM-18`, `IAM-19`). | constitutional | `manual` |
+| BIL-21 | Billing never writes IAM's tables, nor IAM billing's. A billing read joins the organization or the person it shows (`REL-7`, `IAM-18`); an action between the two is a flow over each one's operations (`IAM-19`). | constitutional | `manual` |
 | BIL-22 | A coupon's uses are counted from non-voided redemptions, under a lock on the coupon (`ARC-CON-4`). A buyer has one live redemption per coupon. | constitutional | `manual` |
 | BIL-23 | A `past_due` subscription keeps access until `past_due_at` + `grace_days`. Then, if unpaid, one transaction makes it `canceled` and its open invoice `uncollectible`. | constitutional | `manual` |
 | BIL-24 | Provider credentials and the webhook key are never on the seller row. `*_secret_name` points into the secret store, and only the adapter reads it (`TAB-13`, `ARC-SEC-11`). | constitutional | `manual` |
